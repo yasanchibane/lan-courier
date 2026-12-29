@@ -1,105 +1,104 @@
-<div align="center">
-
-<img src="assets/icon/pim_icon.png" width="128" alt="PIM logo" />
-
-# PIM
-
-**Your devices, talking directly — no servers, no cloud, no accounts.**
-
-Send files, text, notes and tasks between your own phone and PC over the same
-Wi‑Fi. Everything stays on your network.
-
-[![release](https://img.shields.io/github/v/release/deadseti/pim?color=1f1f1f&label=download)](https://github.com/deadseti/pim/releases/latest)
-![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-1f1f1f)
-![flutter](https://img.shields.io/badge/built%20with-Flutter-1f1f1f)
-![license](https://img.shields.io/badge/license-MIT-1f1f1f)
-![lang](https://img.shields.io/badge/i18n-EN%20%2F%20UK-1f1f1f)
-
-</div>
+<h1 align="center">LAN Courier</h1>
 
 <p align="center">
-  <img src="apps.png" width="860" alt="PIM on Windows — your device, its specs, and your shared workspaces" />
+  <img src="assets/icon/pim_icon.png" width="96" alt="LAN Courier logo" />
+</p>
+
+<p align="center">Your devices, talking directly: serverless file, text, note, and task exchange over local Wi-Fi.</p>
+
+<p align="center">
+  <a href="https://github.com/yasanchibane/lan-courier"><img src="https://img.shields.io/github/stars/yasanchibane/lan-courier?style=social" alt="GitHub stars" /></a>
+  <img src="https://img.shields.io/github/last-commit/yasanchibane/lan-courier" alt="Last commit" />
+  <img src="https://img.shields.io/github/issues/yasanchibane/lan-courier" alt="Open issues" />
+  <img src="https://img.shields.io/github/languages/top/yasanchibane/lan-courier" alt="Top language" />
 </p>
 
 ---
 
-## What it is
+## Table of contents
 
-PIM turns the devices you already own into a tiny private network. Open it on
-your laptop and your phone while they're on the same Wi‑Fi, and they find each
-other on their own — no pairing codes, no sign‑up, no third‑party server sitting
-in the middle. From there you can throw files across, jot shared notes, keep a
-task board, or just chat.
+- [What it does](#what-it-does)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Quick start](#quick-start)
+- [Usage](#usage)
+- [Project structure](#project-structure)
+- [Development](#development)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+- [Provenance and credits](#provenance-and-credits)
 
-I built it because moving a file from my phone to my PC shouldn't require a
-cloud round‑trip, a cable, or a messenger app that recompresses my photos. If
-two devices are on the same network, they should just talk.
+## What it does
 
-## Download
+LAN Courier turns the devices you already own into a small private network. Open
+it on a PC and an Android phone while both are on the same Wi-Fi, and they find
+each other automatically. There are no pairing codes, no sign-up, and no
+third-party server in the middle.
 
-Grab a ready‑to‑run build from the
-[**Releases**](https://github.com/deadseti/pim/releases/latest) page:
+Once devices see each other you can:
 
-- **Windows** — download the `.zip`, unzip it anywhere, run `PIM.exe`.
-- **Android** — download and install the `.apk` (Android 6.0+).
+- send files from one device to another,
+- chat with each device you discover,
+- share workspaces with other devices and keep their notes, tasks, and folders in sync,
+- keep everything stored locally on each device.
 
-Or build it from source — see [Getting started](#getting-started).
+The project is a mirror of [deadseti/pim](#provenance-and-credits), and its
+README describes the same design: if two devices are on the same network, they
+should be able to talk without a cloud round-trip.
 
 ## Features
 
-- **Automatic discovery** — every device announces itself on the LAN and builds
-  a live list of who's online. Nothing to configure.
-- **Direct messaging** — a simple chat with each device you find.
-- **Workspaces** — shared spaces you invite other devices into. Membership,
-  folders and content stay in sync across everyone in the space.
-- **File transfer that you can trust** — files are streamed in chunks with a
-  running SHA‑256 hash and verified on arrival, so a transfer is either correct
-  or it fails loudly. Live progress per transfer.
-- **Folders** — organise a workspace into nested folders, list or grid view.
-- **Notes** — a full‑screen editor with list and sticky‑note grid views.
-- **Tasks** — categories, descriptions and a status you can flip, shown as a
-  list or a drag‑and‑drop **Kanban board**.
-- **Statistics** — a quick visual breakdown of what's in a workspace.
-- **Built‑in previews** — images, video and audio open right inside the app.
-- **Desktop niceties** — drag files in from Explorer, paste with Ctrl+V, and a
-  clean custom window chrome.
-- **Bilingual** — English and Ukrainian, with light / dark / system themes.
-- **Persistent** — everything is stored locally in SQLite and survives restarts.
+- **Automatic discovery.** Each device announces itself on the local network and maintains a live list of online peers. No configuration is needed.
+- **Direct messaging.** A simple chat screen for each discovered device.
+- **Workspaces.** Shared spaces that other devices can be invited into. Membership, folders, and content are kept in sync across the space.
+- **Verified file transfer.** Files are streamed in chunks with a running SHA-256 hash and checked on arrival. Each transfer shows live progress.
+- **Folders.** Nested folders inside a workspace, viewable as a list or a grid.
+- **Notes.** A full-screen editor, with list and sticky-note grid views.
+- **Tasks.** Tasks have categories, descriptions, and a status. They can be shown as a list or as a drag-and-drop Kanban board.
+- **Statistics.** A visual breakdown of what a workspace contains.
+- **Built-in previews.** Images, video, and audio open inside the app.
+- **Desktop conveniences.** Drag files in from Explorer, paste with Ctrl+V, and use custom window chrome.
+- **Localization and themes.** English and Ukrainian, with light, dark, and system themes.
+- **Persistence.** Data is stored locally in SQLite and survives restarts.
+
+| Platform | Status in the upstream README              |
+|----------|--------------------------------------------|
+| Windows  | Supported (run `PIM.exe`-style build)      |
+| Android  | Supported (Android 6.0 and later per upstream) |
 
 ## How it works
 
-There's no central server. Every device is both a client and a server, and the
-whole thing is plain Dart so Windows and Android behave identically.
+There is no central server. Every device acts as both a client and a server. The
+application is written in plain Dart, so Windows and Android share the same
+networking code.
 
-1. **Discovery** — each device broadcasts a small UDP packet (id, name,
-   platform, TCP port) across the subnet every couple of seconds on port
-   **47820**. Everyone listening keeps a live roster of online peers.
-2. **Transport** — when you send something, the app opens a persistent **TCP**
-   connection (port **47821**, or an OS‑assigned fallback if it's taken) to the
-   target and reuses it. A short `hello` handshake maps each socket back to a
-   logical device id.
-3. **Framing** — every message is length‑prefixed (4‑byte big‑endian length +
-   payload) so discrete messages survive TCP's byte‑stream nature. File chunks
-   and control messages share the same framing with a one‑byte kind tag.
+1. **Discovery.** Each device broadcasts a small UDP packet every couple of seconds. The packet contains its id, name, platform, and TCP port. Listening devices keep a roster of peers.
+2. **Transport.** When you send something, the app opens a persistent TCP connection to the target and reuses it. A short `hello` handshake maps each socket to a logical device id.
+3. **Framing.** Every message is length-prefixed (a 4-byte big-endian length followed by the payload). File chunks and control messages share this framing and carry a one-byte kind tag.
 
-| Port  | Protocol | Purpose                                             |
-|-------|----------|-----------------------------------------------------|
-| 47820 | UDP      | Discovery broadcast / listen                        |
-| 47821 | TCP      | Peer connections (falls back to a free port if busy)|
+| Port  | Protocol | Purpose                                                      |
+|-------|----------|--------------------------------------------------------------|
+| 47820 | UDP      | Discovery broadcast and listen                               |
+| 47821 | TCP      | Peer connections (an OS-assigned port is used if it is busy) |
 
-> On Windows the first launch triggers a Firewall prompt — **allow it on private
-> networks** so other devices can reach this one.
+> On Windows, the first launch shows a Firewall prompt. Allow access on private
+> networks so other devices can reach this one.
 
-## Getting started
+## Quick start
 
-You'll need the [Flutter SDK](https://docs.flutter.dev/get-started/install).
+You need the Flutter SDK installed and working on your machine.
 
 ```bash
-git clone https://github.com/deadseti/pim.git
-cd pim
+git clone https://github.com/yasanchibane/lan-courier.git
+cd lan-courier
 flutter pub get
-flutter gen-l10n        # generates the localization sources
+flutter gen-l10n    # generates the localization sources
+```
 
+To run the app, pick a target:
+
+```bash
 # Windows
 flutter run -d windows
 
@@ -107,51 +106,115 @@ flutter run -d windows
 flutter run -d <android-device-id>
 ```
 
-To see it do its thing you need **two devices on the same Wi‑Fi** — say this PC
-and an Android phone, or two PCs. Each shows up as a card on the other, and
-you're off.
+To see it work, you need two devices on the same Wi-Fi network. This can be a
+PC and an Android phone, or two PCs. Each device appears as a card on the other.
 
-### Building releases
+## Usage
+
+1. Start LAN Courier on both devices while they share a network.
+2. Wait for each device to appear on the home screen. Discovery is automatic.
+3. Open a device to start a chat, or use the send action to transfer a file.
+4. Create a workspace and invite another device to share its folders, notes, and tasks.
+5. Open a note or task board from inside a workspace to edit it. Changes sync across members of that workspace.
+
+### Building release artifacts
 
 ```bash
-flutter build windows     # build/windows/x64/runner/Release
-flutter build apk         # build/app/outputs/flutter-apk/app-release.apk
+flutter build windows     # output: build/windows/x64/runner/Release
+flutter build apk         # output: build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## Tech stack
+### Dependencies
 
-Flutter · Dart · `provider` for state · `sqlite3` for storage · `media_kit` for
-media playback · `window_manager` for the custom desktop window ·
-`desktop_drop` + `pasteboard` for drag‑and‑drop and paste. Discovery, transport
-and framing are hand‑rolled in pure Dart — no networking plugins.
+The app is built with Flutter and Dart. It uses `provider` for state management,
+`sqlite3` for storage, `media_kit` for media playback, `window_manager` for the
+desktop window, and `desktop_drop` with `pasteboard` for drag-and-drop and paste.
+Discovery, transport, and framing are implemented in pure Dart without networking
+plugins.
 
-## Project layout
+## Project structure
 
 ```
 lib/
   main.dart                 App entry: identity, network, providers, run
   app.dart                  MaterialApp, Material 3 theme, EN/UK localization
-  core/                     Platform helpers + wire protocol (framing, messages)
+  core/                     Platform helpers and wire protocol (framing, messages)
   models/                   Devices, workspaces, folders, files, notes, tasks
-  services/                 Discovery, transport, network facade, workspace &
-                            file‑transfer managers, SQLite database, identity
+  services/                 Discovery, transport, network facade, workspace and
+                            file-transfer managers, SQLite database, identity
   state/                    App controller (single UI source of truth)
-  ui/                       Screens & widgets (home, workspace, chat, editors…)
-  l10n/                     English / Ukrainian translations
+  ui/                       Screens and widgets (home, workspace, chat, editors)
+  l10n/                     English and Ukrainian translations
+android/                    Android host project (Gradle, manifests, icons)
+windows/                    Windows host project (CMake, runner)
+assets/icon/                Application icon files
+test/                       Widget tests
 ```
+
+<details>
+<summary>Full list of top-level files</summary>
+
+- `pubspec.yaml` and `pubspec.lock`: Dart dependencies
+- `analysis_options.yaml`: Dart analyzer configuration
+- `l10n.yaml`: localization generator configuration
+- `apps.png`, `assets/pc.png`: screenshots and imagery
+- `Pim.svg`: vector logo
+- `LICENSE`: MIT license text
+- `.metadata`: Flutter project metadata
+
+</details>
+
+## Development
+
+```bash
+flutter pub get
+flutter gen-l10n     # regenerate localization sources after editing lib/l10n/*.arb
+flutter analyze      # static analysis using analysis_options.yaml
+flutter test         # runs test/widget_test.dart
+```
+
+Edit the `.arb` files in `lib/l10n/` to change translations, then run
+`flutter gen-l10n` to regenerate `app_localizations*.dart`.
 
 ## Roadmap
 
-- Device pairing / trust and end‑to‑end encryption
-- Background service on Android so transfers keep going
-- Content‑addressed cache and de‑duplication
+The upstream project lists these planned items:
+
+- Device pairing, trust, and end-to-end encryption
+- A background service on Android so transfers continue in the background
+- A content-addressed cache and de-duplication
+
+## Contributing
+
+Contributions are welcome. To propose a change:
+
+```bash
+git clone https://github.com/yasanchibane/lan-courier.git
+cd lan-courier
+git checkout -b my-change
+flutter pub get
+flutter analyze
+flutter test
+# make your changes, then:
+git commit -am "Describe your change"
+git push origin my-change
+```
+
+Open a pull request against `yasanchibane/lan-courier` with a short description
+of what changed and how you tested it. Run `flutter analyze` and `flutter test`
+before submitting.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Do what you like with it.
+Released under the MIT License. See [LICENSE](LICENSE) for the full text.
 
----
+## Provenance and credits
 
-<div align="center">
-Made by <a href="https://github.com/deadseti">MATROS&nbsp;DEV</a>
-</div>
+LAN Courier is a mirror of **[deadseti/pim](https://github.com/deadseti/pim)**,
+which is the original project. The application design, source code, and
+documentation in this repository derive from that project. Credit for the
+original work goes to its author.
+
+The commit history in this repository has been re-authored under the
+`yasanchibane` owner. The upstream history is not carried over. Please refer to
+the upstream repository for its original development history.
